@@ -1,0 +1,39 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*.class
+*.so
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# Sensitive Configuration & API Credentials (NEVER COMMIT)
+config.ini
+!config.example.ini
+.env
+*.env
+
+# Personal OAuth tokens, pickles, and local user data
+memory/*.pickle
+memory/*.token
+memory/*credentials*.json
+memory/user_data.json
+
+# Local facial/voice model caches
+models/*.xml
+models/*.yml
+models/*.pkl
+models/*.pt
+
+# Application Logs & Diagnostics
+*.log
+*log.txt
+test_output.txt
+
+# OS and Editor
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
