@@ -1,6 +1,8 @@
 # J.A.R.V.I.S — Just A Rather Very Intelligent System
 
-> A production-grade, voice-activated AI Desktop Assistant for Windows, featuring local LLM inference, Google API integrations, Iron Man-style HUD, and deep OS-level automation.
+> A voice-activated desktop assistant for Windows: wake word or hotkey, local LLM answers through Ollama with Gemini as the fallback, Gmail and Calendar, and OS automation, behind a custom-painted PyQt5 HUD.
+
+![The JARVIS window: system status, live CPU, RAM and battery, the animated HUD, and the console log](docs/interface.jpg)
 
 ---
 
@@ -239,12 +241,13 @@ The `_build_context()` method injects the last 6 conversation exchanges before e
 
 ## 6. Performance
 
-### Response Times
-| Mode | Cold Start | Warm (subsequent) |
-|------|-----------|-------------------|
-| Ollama (llama3.2, local) | ~2-4s | <1s |
-| Gemini 2.0 Flash (cloud) | ~0.8-1.5s | ~0.8-1.5s |
-| Pattern-matched commands | <50ms | <50ms |
+### Response path
+
+Latency has not been benchmarked, so this section describes the path rather than quoting numbers.
+
+- **Keyword commands** (open an app or folder, time and date, volume, timers, reminders, screenshots, clipboard) are matched in `process_command` and run locally with no model call.
+- **Everything else** goes to `AIBrain.get_response`: Ollama (`llama3.2` by default) when it is running, otherwise Gemini, with up to 3 retries.
+- The last 6 turns are sent as context.
 
 ### Offline vs Online
 | Feature | Offline | Online |
